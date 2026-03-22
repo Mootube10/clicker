@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Clicker Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #121212;
+      color: white;
+    }
+
+    h1 { margin-top: 20px; }
+
+    #score {
+      font-size: 40px;
+      margin: 20px;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #clickBtn { background: #4CAF50; }
+    #upgradeBtn { background: #2196F3; }
+  </style>
+</head>
+<body>
+
+  <h1>Clicker Game</h1>
+  <div id="score">0</div>
+
+  <button id="clickBtn">Click Me</button>
+  <br>
+  <button id="upgradeBtn">Upgrade (Cost: 10)</button>
+
+  <script>
+    let score = 0;
+    let perClick = 1;
+    let upgradeCost = 10;
+
+    const scoreDisplay = document.getElementById("score");
+    const upgradeBtn = document.getElementById("upgradeBtn");
+
+    function updateUI() {
+      scoreDisplay.innerText = score;
+      upgradeBtn.innerText = `Upgrade (Cost: ${upgradeCost})`;
+    }
+
+    document.getElementById("clickBtn").onclick = () => {
+      score += perClick;
+      updateUI();
+    };
+
+    upgradeBtn.onclick = () => {
+      if (score >= upgradeCost) {
+        score -= upgradeCost;
+        perClick++;
+        upgradeCost = Math.floor(upgradeCost * 1.5);
+        updateUI();
+      }
+    };
+
+    // Save system
+    function saveGame() {
+      localStorage.setItem("clickerSave", JSON.stringify({ score, perClick, upgradeCost }));
+    }
+
+    function loadGame() {
+      const save = JSON.parse(localStorage.getItem("clickerSave"));
+      if (save) {
+        score = save.score;
+        perClick = save.perClick;
+        upgradeCost = save.upgradeCost;
+      }
+    }
+
+    setInterval(saveGame, 2000);
+
+    loadGame();
+    updateUI();
+  </script>
+
+</body>
+</html>
